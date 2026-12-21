@@ -1,0 +1,40 @@
+services:
+  api:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__FoodDelivery: "Host=db;Database=food_delivery;Username=food_delivery;Password=local_dev"
+    ports:
+      - "127.0.0.1:5163:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/8080"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: food_delivery
+      POSTGRES_USER: food_delivery
+      POSTGRES_PASSWORD: local_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/FoodDelivery.Database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "food_delivery", "-d", "food_delivery"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: tests
+
+volumes:
+  postgres_data:

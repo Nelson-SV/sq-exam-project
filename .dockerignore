@@ -1,0 +1,9 @@
+*
+!global.json
+!backend/
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+**/.DS_Store
+**/.env*
+**/*.user

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/FoodDelivery.Api/FoodDelivery.Api.csproj" />
+    <Project Path="backend/FoodDelivery.Database/FoodDelivery.Database.csproj" />
+    <Project Path="backend/FoodDelivery.Service/FoodDelivery.Service.csproj" />
+    <Project Path="backend/FoodDelivery.UnitTests/FoodDelivery.UnitTests.csproj" />
+  </Folder>
+</Solution>

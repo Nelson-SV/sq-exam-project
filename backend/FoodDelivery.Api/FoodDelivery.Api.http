@@ -1,0 +1,54 @@
+@host = http://localhost:5163
+
+### Fixed menu
+GET {{host}}/menu
+
+### Free base delivery, 15 DKK express surcharge, 165 DKK total
+POST {{host}}/quotes
+Content-Type: application/json
+
+{
+  "distanceKm": 5,
+  "deliveryType": "express",
+  "items": [
+    { "itemId": 2, "quantity": 1 },
+    { "itemId": 4, "quantity": 1 }
+  ]
+}
+
+### Pizza and three soft drinks, 151 DKK with free standard delivery
+POST {{host}}/quotes
+Content-Type: application/json
+
+{
+  "distanceKm": 5,
+  "deliveryType": "standard",
+  "items": [
+    { "itemId": 4, "quantity": 1 },
+    { "itemId": 5, "quantity": 3 }
+  ]
+}
+
+### Express out of range, 400 express_unavailable
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "distanceKm": 6,
+  "deliveryType": "express",
+  "items": [{ "itemId": 2, "quantity": 3 }]
+}
+
+### Place order and use the Location header to retrieve the receipt
+# @name placeOrder
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "distanceKm": 6,
+  "deliveryType": "standard",
+  "items": [{ "itemId": 2, "quantity": 3 }]
+}
+
+### Read saved receipt
+GET {{host}}/orders/{{placeOrder.response.body.$.id}}
