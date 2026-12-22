@@ -51,6 +51,8 @@ Send the same JSON to `POST /quotes` for a preview or `POST /orders` to save. Fo
 
 ## Tests
 
+See the [black-box test cases](black-box-testing.md) for the shared inputs and expected results.
+
 Type-check and build the frontend in the running stack.
 
 ```sh
