@@ -8,7 +8,7 @@ With Docker running and ports 5173 and 5163 free, run this from the repository r
 docker compose up --build -d
 ```
 
-Open [the checkout](http://localhost:5173) once the API is healthy. Compose runs PostgreSQL, the ASP.NET Core API and the React frontend. Vite forwards `/api` requests to `http://api:8080` on the Docker network. PostgreSQL stays private.
+Open [the checkout page](http://localhost:5173) once the API is healthy. Compose runs PostgreSQL, the ASP.NET Core API and the React frontend. Vite forwards `/api` requests to `http://api:8080` on the Docker network. PostgreSQL stays private.
 
 Edits under [frontend/src](frontend/src) hot reload. Rebuild after changing dependencies or Vite configuration. Stop the stack with `docker compose down` to keep saved orders.
 
