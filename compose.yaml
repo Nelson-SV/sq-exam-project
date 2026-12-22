@@ -1,4 +1,15 @@
 services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend/src:/app/src:ro
+      - ./frontend/index.html:/app/index.html:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
   api:
     build: .
     environment:
