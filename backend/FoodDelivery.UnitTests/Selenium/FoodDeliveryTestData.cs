@@ -48,6 +48,95 @@ public class FoodDeliveryTestData
                 false
             },
             
+            //TC06
+            {
+                new List<menuModel>
+                {
+                    new menuModel(4, 1),
+                    new menuModel(1, 1)
+                },
+                5,
+                184,
+                true
+            },
+            //TC07
+            {
+                new List<menuModel>
+                {
+                    new menuModel(4, 1),
+                    new menuModel(1, 1)
+                },
+                5,
+                169,
+                false
+            },
+            
+            //TC08
+            {
+                new List<menuModel>
+                {
+                    new menuModel(4, 1),
+                    new menuModel(1, 1)
+                },
+                6,
+                184,
+                false
+            },
+            //TC09
+            {
+                new List<menuModel>
+                {
+                    new menuModel(2, 1),
+                },
+                1,
+                70,
+                false
+            },
+            //TC10
+            {
+                new List<menuModel>
+                {
+                    new menuModel(2, 1),
+                },
+                10,
+                85,
+                false
+            },
+            
+            //TC16
+            {
+                new List<menuModel>
+                {
+                    new menuModel(5, 10),
+                },
+                10,
+                170,
+                false
+            },
+            
+            //TC18
+            {
+                new List<menuModel>
+                {
+                    new menuModel(5, 3),
+                },
+                5,
+                71,
+                false
+            },
+            
+            //TC19
+            {
+                new List<menuModel>
+                {
+                    new menuModel(4, 1),
+                    new menuModel(5, 3),
+                },
+                5,
+                151,
+                false
+            },
+            
         };
 
     
