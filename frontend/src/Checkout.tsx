@@ -93,7 +93,7 @@ export function Checkout({ onOrder }: { onOrder: (order: Order) => void }) {
       <form className="panel" noValidate onSubmit={event => {
         event.preventDefault()
         submit('quote')
-      }}>
+        }}>
         <h2>Your basket</h2>
         {checkout.items.length === 0 && (
           <div className="empty" data-testid="empty-basket">
