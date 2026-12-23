@@ -46,21 +46,13 @@ public class SeleniumTests : IDisposable
         
         wait.Until(d => d.FindElement(By.XPath("//button[@data-testid=\"add-item-1\"]")) != null); //wait until there are enough rows (or throw error)
 
-        menuModel item1 = new menuModel
-        {
-            Id = 1,
-            Quantity = 2
-        };
-        
-        menuModel item2 = new menuModel
-        {
-            Id = 2,
-            Quantity = 1
-        };
+        menuModel item1 = new menuModel(1, 2);
+
+        menuModel item2 = new menuModel(2, 1);
 
         output.WriteLine(driver.Url);
         
-        checkoutPage.OrderDishes([item1, item2], 6);
+        checkoutPage.OrderDishes([item1, item2], 6, false);
         
         Thread.Sleep(1000); //we need to give the app some time to load        
         
@@ -88,8 +80,82 @@ public class SeleniumTests : IDisposable
         Assert.Equal(item2.Quantity, allItems[1].Quantity);
         Assert.Equal(expectedQuota, quota);
         
+    }
+    
+    
+    //baseline test to test functionality
+    [Theory] 
+    [MemberData(nameof(FoodDeliveryTestData.AcceptedData), MemberType = typeof(FoodDeliveryTestData))]
+    public void OrderItemAccepted(List<menuModel> order, int distance, int expectedQuota, bool express)
+    {
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        RecieptPage recieptPage = new RecieptPage(driver, output);
         
+        checkoutPage.visit();
+        
+        wait.Until(d => d.FindElement(By.XPath("//button[@data-testid=\"add-item-1\"]")) != null); //wait until there are enough rows (or throw error)
+
+        output.WriteLine(driver.Url);
+        
+        checkoutPage.OrderDishes(order, distance, express);
+        
+        Thread.Sleep(1000); //we need to give the app some time to load        
+        
+        output.WriteLine(driver.Url);
+
+        var allItems = recieptPage.GetAllItemsInOrder();
+
+        foreach (var item in allItems)
+        {
+            output.WriteLine("name: " + item.Name);
+            output.WriteLine("quantity: " + item.Quantity);
+            output.WriteLine("item ID: " + item.ItemId);
+            output.WriteLine("order ID: " + item.OrderId);
+        }
+
+        var quota = recieptPage.GetQuota();
+        output.WriteLine(quota.ToString());
+        
+        
+        Assert.NotEmpty(allItems);
+        Assert.Equal(expectedQuota, quota);
+
+        //this code assumes the lists will have the same order
+        //since we use the input list (in order) to create the order,
+        //we can assume this is always the case
+        for (int i = 0; i > order.Count; i++)
+        {
+            Assert.Equal(order[i].Id, allItems[i].ItemId);
+            Assert.Equal(order[i].Quantity, allItems[i].Quantity);
+        }
+    }
+    
+    
+    [Theory] 
+    [MemberData(nameof(FoodDeliveryTestData.RejectedData), MemberType = typeof(FoodDeliveryTestData))]
+    public void OrderItemRejected(List<menuModel> order, int distance, int expectedQuota, bool express, string expectedError)
+    {
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        RecieptPage recieptPage = new RecieptPage(driver, output);
+        
+        checkoutPage.visit();
+        
+        wait.Until(d => d.FindElement(By.XPath("//button[@data-testid=\"add-item-1\"]")) != null); //wait until there are enough rows (or throw error)
+
+        output.WriteLine(driver.Url);
+        
+        checkoutPage.OrderDishes(order, distance, express);
+        
+        Thread.Sleep(1000); //we need to give the app some time to load        
+        
+        output.WriteLine(driver.Url);
+
+        var errorText = driver.FindElement(checkoutPage.errorSelector);
+        
+        Assert.Equal(expectedError, errorText.Text);
         
     }
+    
+    
     
 }
