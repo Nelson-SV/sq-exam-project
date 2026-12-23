@@ -73,7 +73,14 @@ public class SeleniumTests : IDisposable
             output.WriteLine("item ID: " + item.ItemId);
             output.WriteLine("order ID: " + item.OrderId);
         }
-
+        
+        Assert.NotEmpty(allItems);
+        Assert.Equal(item1.Id, allItems[0].ItemId);
+        Assert.Equal(item1.Quantity, allItems[0].Quantity);
+        
+        Assert.Equal(item2.Id, allItems[1].ItemId);
+        Assert.Equal(item2.Quantity, allItems[1].Quantity);
+        
     }
     
 }
