@@ -1,9 +1,13 @@
-﻿using OpenQA.Selenium;
+﻿using Microsoft.VisualStudio.TestPlatform.Utilities;
+using OpenQA.Selenium;
+using Xunit.Abstractions;
 
 namespace FoodDelivery.UnitTests.Selenium.Pages;
 
 public class CheckoutPage
 {
+    private readonly ITestOutputHelper output; //in case we need to output to console
+    
     private string URL = "http://127.0.0.1:5173/";
     
     public readonly IWebDriver driver;
@@ -14,11 +18,13 @@ public class CheckoutPage
     private readonly By DistanceSelector = By.XPath("//input[@data-testid=\"distance-km\"]");
     private readonly By expressSelector = By.XPath("//input[@data-testid=\"delivery-express\"]");
     public readonly By errorSelector = By.XPath("//p[@data-testid=\"checkout-error\"]");
+    private By quantitySelector = By.XPath("//input[@data-testid=\"quantity-5\"]");
 
 
-    public CheckoutPage(IWebDriver driver)
+    public CheckoutPage(IWebDriver driver, ITestOutputHelper output)
     {
         this.driver = driver;
+        this.output = output;
     }
 
     public void visit()
@@ -30,15 +36,16 @@ public class CheckoutPage
     {
         foreach (var menuItem in itemIds)
         {
+            //press on item to add
             MenuItemSelector = By.XPath("//button[@data-testid=\"add-item-" + menuItem.Id + "\"]");
-            
             var chicken = driver.FindElement(MenuItemSelector); 
+            chicken.Click();
             
-            for (int i = 0; i < menuItem.Quantity; i++)
-            {
-                chicken.Click();
-            }
-            
+            //press on quantity to choose quantity
+            quantitySelector = By.XPath("//input[@data-testid=\"quantity-" + menuItem.Id + "\"]");
+            var quantityInput = driver.FindElement(quantitySelector);
+            quantityInput.Clear();
+            quantityInput.SendKeys(menuItem.Quantity.ToString());
         }
 
         var distanceInput = driver.FindElement(DistanceSelector);

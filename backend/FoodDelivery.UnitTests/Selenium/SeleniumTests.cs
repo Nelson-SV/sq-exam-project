@@ -37,7 +37,7 @@ public class SeleniumTests : IDisposable
     [Fact]
     public void OrderItemSuccessfully()
     {
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver, output);
         RecieptPage recieptPage = new RecieptPage(driver, output);
 
         int expectedQuota = 183;
@@ -88,7 +88,7 @@ public class SeleniumTests : IDisposable
     [MemberData(nameof(FoodDeliveryTestData.AcceptedData), MemberType = typeof(FoodDeliveryTestData))]
     public void OrderItemAccepted(List<menuModel> order, int distance, int expectedQuota, bool express)
     {
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver, output);
         RecieptPage recieptPage = new RecieptPage(driver, output);
         
         checkoutPage.visit();
@@ -133,9 +133,9 @@ public class SeleniumTests : IDisposable
     
     [Theory] 
     [MemberData(nameof(FoodDeliveryTestData.RejectedData), MemberType = typeof(FoodDeliveryTestData))]
-    public void OrderItemRejected(List<menuModel> order, int distance, int expectedQuota, bool express, string expectedError)
+    public void OrderItemRejected(List<menuModel> order, int distance, bool express, string expectedError)
     {
-        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver, output);
         RecieptPage recieptPage = new RecieptPage(driver, output);
         
         checkoutPage.visit();

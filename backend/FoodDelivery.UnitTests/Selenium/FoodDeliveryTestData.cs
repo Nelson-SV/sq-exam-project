@@ -52,7 +52,7 @@ public class FoodDeliveryTestData
 
     
     
-    public static TheoryData<List<menuModel>, int, int, bool, string> RejectedData =>
+    public static TheoryData<List<menuModel>, int, bool, string> RejectedData =>
         new()
         {
             //TC04
@@ -63,7 +63,6 @@ public class FoodDeliveryTestData
                     new menuModel(2, 1)
                 },
                 6,
-                165,
                 true,
                 express_unavailable
             },
@@ -76,7 +75,6 @@ public class FoodDeliveryTestData
                     new menuModel(1, 1)
                 },
                 6,
-                165,
                 true,
                 express_unavailable
             },
@@ -88,7 +86,6 @@ public class FoodDeliveryTestData
                     new menuModel(1, 1)
                 },
                 5,
-                165,
                 false,
                 minimum_order
             },
@@ -100,9 +97,43 @@ public class FoodDeliveryTestData
                     new menuModel(2, 1)
                 },
                 0,
-                165,
                 false,
                 invalid_distance
+            },
+            
+            //TC14
+            {
+                new List<menuModel>
+                {
+                    new menuModel(5, -1),
+                    new menuModel(4, 1),
+                },
+                5,
+                false,
+                invalid_quantity
+            },
+            
+            //TC15
+            {
+                new List<menuModel>
+                {
+                    new menuModel(5, 0),
+                    new menuModel(2, 1),
+                },
+                5,
+                false,
+                invalid_quantity
+            },
+            
+            //TC17
+            {
+                new List<menuModel>
+                {
+                    new menuModel(5, 11)
+                },
+                5,
+                false,
+                invalid_quantity
             },
             
         };
