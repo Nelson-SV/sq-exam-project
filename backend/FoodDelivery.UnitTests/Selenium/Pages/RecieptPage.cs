@@ -6,8 +6,6 @@ namespace FoodDelivery.UnitTests.Selenium.Pages;
 
 public class RecieptPage
 {
-    //private string URL = "http://127.0.0.1:5173/";
-    
     public readonly IWebDriver driver;
     
     private readonly ITestOutputHelper output; //in case we need to output to console
@@ -15,6 +13,8 @@ public class RecieptPage
 
     //selectors
     private readonly By recieptListSelector = By.XPath("//ul[@data-testid=\"reciept-list\"]");
+    private readonly By quotaSelector = By.XPath("//dd[@data-testid=\"total\"]");
+
 
     public RecieptPage(IWebDriver driver, ITestOutputHelper output)
     {
@@ -61,6 +61,14 @@ public class RecieptPage
         }
 
         return returnList;
+    }
+
+    public int GetQuota()
+    {
+        var quotaText = driver.FindElement(quotaSelector);
+        
+        //split so we remove the "DKK"
+        return int.Parse(quotaText.Text.Split(" ")[0]);
     }
     
     

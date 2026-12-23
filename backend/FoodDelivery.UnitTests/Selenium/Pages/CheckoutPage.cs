@@ -11,7 +11,7 @@ public class CheckoutPage
     //selectors
     private By MenuItemSelector = By.XPath("//button[@data-testid=\"add-item-1\"]");
     private readonly By OrderButtonSelector = By.XPath("//button[@data-testid=\"place-order\"]");
-
+    private readonly By DistanceSelector = By.XPath("//input[@data-testid=\"distance-km\"]");
 
     public CheckoutPage(IWebDriver driver)
     {
@@ -23,7 +23,7 @@ public class CheckoutPage
         driver.Navigate().GoToUrl(URL);
     }
 
-    public void OrderDishes(List<menuModel> itemIds)
+    public void OrderDishes(List<menuModel> itemIds, int distance)
     {
         foreach (var menuItem in itemIds)
         {
@@ -37,7 +37,10 @@ public class CheckoutPage
             }
             
         }
-        
+
+        var distanceInput = driver.FindElement(DistanceSelector);
+        distanceInput.Clear();
+        distanceInput.SendKeys(distance.ToString());
         
         var orderBtn = driver.FindElement(OrderButtonSelector);
         orderBtn.Click();

@@ -33,12 +33,14 @@ public class SeleniumTests : IDisposable
         driver.Quit();
     }
 
+    //baseline test to test functionality
     [Fact]
     public void OrderItemSuccessfully()
     {
         CheckoutPage checkoutPage = new CheckoutPage(driver);
         RecieptPage recieptPage = new RecieptPage(driver, output);
 
+        int expectedQuota = 183;
         
         checkoutPage.visit();
         
@@ -58,9 +60,9 @@ public class SeleniumTests : IDisposable
 
         output.WriteLine(driver.Url);
         
-        checkoutPage.OrderDishes([item1, item2]);
+        checkoutPage.OrderDishes([item1, item2], 6);
         
-        Thread.Sleep(1000);        
+        Thread.Sleep(1000); //we need to give the app some time to load        
         
         output.WriteLine(driver.Url);
 
@@ -73,6 +75,10 @@ public class SeleniumTests : IDisposable
             output.WriteLine("item ID: " + item.ItemId);
             output.WriteLine("order ID: " + item.OrderId);
         }
+
+        var quota = recieptPage.GetQuota();
+        output.WriteLine(quota.ToString());
+        
         
         Assert.NotEmpty(allItems);
         Assert.Equal(item1.Id, allItems[0].ItemId);
@@ -80,6 +86,9 @@ public class SeleniumTests : IDisposable
         
         Assert.Equal(item2.Id, allItems[1].ItemId);
         Assert.Equal(item2.Quantity, allItems[1].Quantity);
+        Assert.Equal(expectedQuota, quota);
+        
+        
         
     }
     
