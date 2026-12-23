@@ -41,8 +41,26 @@ public class SeleniumTests : IDisposable
         orderPage.visit();
         
         wait.Until(d => d.FindElement(By.XPath("//button[@data-testid=\"add-item-1\"]")) != null); //wait until there are enough rows (or throw error)
+
+        menuModel item1 = new menuModel
+        {
+            Id = 1,
+            Quantity = 2
+        };
         
-        orderPage.AddToOrder();
+        menuModel item2 = new menuModel
+        {
+            Id = 2,
+            Quantity = 1
+        };
+
+        output.WriteLine(driver.Url);
+        
+        orderPage.OrderDishes([item1, item2]);
+        
+        Thread.Sleep(1000);        
+        
+        output.WriteLine(driver.Url);
         
         
     }

@@ -11,8 +11,8 @@ public class OrderPage
     //selectors
     //
     //button[@data-testid="add-item-1"]
-    private readonly By ChickenWrapSelector = By.XPath("//button[@data-testid=\"add-item-1\"]");
-    private readonly By OrderButtonSelector = By.Id("place-order");
+    private By MenuItemSelector = By.XPath("//button[@data-testid=\"add-item-1\"]");
+    private readonly By OrderButtonSelector = By.XPath("//button[@data-testid=\"place-order\"]");
 
 
     public OrderPage(IWebDriver driver)
@@ -25,12 +25,23 @@ public class OrderPage
         driver.Navigate().GoToUrl(URL);
     }
 
-    public void AddToOrder()
+    public void OrderDishes(List<menuModel> itemIds)
     {
-        var chicken = driver.FindElement(ChickenWrapSelector); 
-        chicken.Click();
+        foreach (var menuItem in itemIds)
+        {
+            MenuItemSelector = By.XPath("//button[@data-testid=\"add-item-" + menuItem.Id + "\"]");
+            
+            var chicken = driver.FindElement(MenuItemSelector); 
+            
+            for (int i = 0; i < menuItem.Quantity; i++)
+            {
+                chicken.Click();
+            }
+            
+        }
         
-        var orderBtn = driver.FindElement(ChickenWrapSelector);
+        
+        var orderBtn = driver.FindElement(OrderButtonSelector);
         orderBtn.Click();
         
         
