@@ -2,20 +2,18 @@
 
 namespace FoodDelivery.UnitTests.Selenium.Pages;
 
-public class OrderPage
+public class CheckoutPage
 {
     private string URL = "http://127.0.0.1:5173/";
     
     public readonly IWebDriver driver;
     
     //selectors
-    //
-    //button[@data-testid="add-item-1"]
     private By MenuItemSelector = By.XPath("//button[@data-testid=\"add-item-1\"]");
     private readonly By OrderButtonSelector = By.XPath("//button[@data-testid=\"place-order\"]");
 
 
-    public OrderPage(IWebDriver driver)
+    public CheckoutPage(IWebDriver driver)
     {
         this.driver = driver;
     }

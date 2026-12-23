@@ -10,7 +10,7 @@ export function Receipt({ order }: { order: Order }) {
         {order.deliveryType === 'standard' ? 'Standard' : 'Express'} delivery · {order.distanceKm} km
       </p>
       <h3>Receipt</h3>
-      <ul>
+      <ul data-testid={"reciept-list"}>
         {order.items.map(item => (
           <li key={item.itemId} data-testid={`receipt-item-${item.itemId}`}>
             <span>{item.quantity} × {item.name}</span>

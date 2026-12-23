@@ -36,9 +36,11 @@ public class SeleniumTests : IDisposable
     [Fact]
     public void OrderItemSuccessfully()
     {
-        OrderPage orderPage = new OrderPage(driver);
+        CheckoutPage checkoutPage = new CheckoutPage(driver);
+        RecieptPage recieptPage = new RecieptPage(driver, output);
+
         
-        orderPage.visit();
+        checkoutPage.visit();
         
         wait.Until(d => d.FindElement(By.XPath("//button[@data-testid=\"add-item-1\"]")) != null); //wait until there are enough rows (or throw error)
 
@@ -56,13 +58,22 @@ public class SeleniumTests : IDisposable
 
         output.WriteLine(driver.Url);
         
-        orderPage.OrderDishes([item1, item2]);
+        checkoutPage.OrderDishes([item1, item2]);
         
         Thread.Sleep(1000);        
         
         output.WriteLine(driver.Url);
-        
-        
+
+        var allItems = recieptPage.GetAllItemsInOrder();
+
+        foreach (var item in allItems)
+        {
+            output.WriteLine("name: " + item.Name);
+            output.WriteLine("quantity: " + item.Quantity);
+            output.WriteLine("item ID: " + item.ItemId);
+            output.WriteLine("order ID: " + item.OrderId);
+        }
+
     }
     
 }
