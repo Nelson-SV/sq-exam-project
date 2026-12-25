@@ -1,0 +1,1181 @@
+{
+  "info": {
+    "_postman_id": "7f33e319-03fd-49b3-93d5-ba17e77992aa",
+    "name": "Food Delivery API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61063238",
+    "_collection_link": "https://go.postman.co/collection/61063238-7f33e319-03fd-49b3-93d5-ba17e77992aa?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 – Menu",
+      "item": [
+        {
+          "name": "TC00 – Get Menu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC00 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"TC00 - Menu contains 5 items\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.have.lengthOf(5);",
+                  "});",
+                  "",
+                  "pm.test(\"TC00 - Chicken wrap costs 50 DKK\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    const chickenWrap = response.find(item => item.id === 2);",
+                  "",
+                  "    pm.expect(chickenWrap.price).to.eql(50);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5163/menu",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "menu"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 – Successful Quotes",
+      "item": [
+        {
+          "name": "TC01 – Express delivery, 5 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC01 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC01 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(150);",
+                  "});",
+                  "",
+                  "pm.test(\"TC01 - Base fee is waived\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC01 - Express surcharge is 15\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(15);",
+                  "});",
+                  "",
+                  "pm.test(\"TC01 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(165);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"express\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC02 – Standard delivery, 5 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC02 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC02 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(150);",
+                  "});",
+                  "",
+                  "pm.test(\"TC02 - Base fee is waived\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC02 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC02 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(150);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC03 – Standard delivery, 6 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC03 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC03 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(150);",
+                  "});",
+                  "",
+                  "pm.test(\"TC03 - Base fee is waived\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC03 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC03 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(150);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 6,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC06 – Express delivery available at 5 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC06 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC06 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(149);",
+                  "});",
+                  "",
+                  "pm.test(\"TC06 - Correct base fee\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(20);",
+                  "});",
+                  "",
+                  "pm.test(\"TC06 - Correct express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(15);",
+                  "});",
+                  "",
+                  "pm.test(\"TC06 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(184);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"express\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 1, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC07 – Standard delivery, 5 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC07 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC07 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(149);",
+                  "});",
+                  "",
+                  "pm.test(\"TC07 - Correct base fee\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(20);",
+                  "});",
+                  "",
+                  "pm.test(\"TC07 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC07 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(169);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 1, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC08 – Standard delivery, 6 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC08 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC08 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(149);",
+                  "});",
+                  "",
+                  "pm.test(\"TC08 - Correct base fee\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(35);",
+                  "});",
+                  "",
+                  "pm.test(\"TC08 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC08 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(184);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 6,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 1, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC09 – Minimum order amount, exactly 50 DKK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC09 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC09 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(50);",
+                  "});",
+                  "",
+                  "pm.test(\"TC09 - Correct base fee\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(20);",
+                  "});",
+                  "",
+                  "pm.test(\"TC09 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC09 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(70);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 1,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC10 – Standard delivery, 10 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC10 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC10 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(50);",
+                  "});",
+                  "",
+                  "pm.test(\"TC10 - Correct base fee\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(35);",
+                  "});",
+                  "",
+                  "pm.test(\"TC10 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC10 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(85);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 10,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC16 – Maximum valid quantity (10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC16 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC16 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(170);",
+                  "});",
+                  "",
+                  "pm.test(\"TC16 - Base fee is waived\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC16 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC16 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(170);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 5, \"quantity\": 10 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC18 – Subtotal just above the minimum (51 DKK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC18 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC18 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(51);",
+                  "});",
+                  "",
+                  "pm.test(\"TC18 - Correct base fee\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(20);",
+                  "});",
+                  "",
+                  "pm.test(\"TC18 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC18 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(71);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 5, \"quantity\": 3 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC19 – Subtotal 151 DKK",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC19 - Status code is 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"TC19 - Correct subtotal\", () => {",
+                  "    pm.expect(response.subtotal).to.eql(151);",
+                  "});",
+                  "",
+                  "pm.test(\"TC19 - Base fee is waived\", () => {",
+                  "    pm.expect(response.baseFee).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC19 - No express surcharge\", () => {",
+                  "    pm.expect(response.expressSurcharge).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"TC19 - Correct total\", () => {",
+                  "    pm.expect(response.total).to.eql(151);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 5, \"quantity\": 3 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 – Validation and Rejections",
+      "item": [
+        {
+          "name": "TC04 – Express delivery unavailable at 6 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC04 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC04 - Express delivery is unavailable\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"express_unavailable\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 6,\n  \"deliveryType\": \"express\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC05 – Express unavailable even when subtotal is below 150",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC05 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC05 - Express delivery is unavailable\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"express_unavailable\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 6,\n  \"deliveryType\": \"express\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 1, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC11 – Order below minimum subtotal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC11 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC11 - Minimum order error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"minimum_order\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 1, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC12 – Invalid distance: 0 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC12 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC12 - Invalid distance error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"invalid_distance\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 0,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC13 – Invalid distance: 11 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC13 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC13 - Invalid distance error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"invalid_distance\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 11,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 4, \"quantity\": 1 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC14 – Negative quantity: -1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC14 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC14 - Invalid quantity error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"invalid_quantity\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 5, \"quantity\": -1 },\n    { \"itemId\": 4, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC15 – Zero quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC15 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC15 - Invalid quantity error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"invalid_quantity\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 5, \"quantity\": 0 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC17 – Invalid quantity (11)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC17 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC17 - Invalid quantity error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"invalid_quantity\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 5, \"quantity\": 11 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC20 – Decimal distance: 5.5 km",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC20 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC20 - Invalid request error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"invalid_request\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5.5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC21 – Duplicate item IDs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC21 - Status code is 400\", () => {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"TC21 - Duplicate item error\", () => {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.code).to.eql(\"duplicate_item\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"distanceKm\": 5,\n  \"deliveryType\": \"standard\",\n  \"items\": [\n    { \"itemId\": 2, \"quantity\": 1 },\n    { \"itemId\": 2, \"quantity\": 1 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5163/quotes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5163",
+              "path": [
+                "quotes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
